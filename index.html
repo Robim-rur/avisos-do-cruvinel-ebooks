@@ -118,5 +118,73 @@ footer{text-align:center;font-size:13px;color:#6d4c41;padding:0 18px 28px}
 </section>
 </main>
 <footer>AVISOS DO CRUVINEL — Informação que ajuda. Dica que vale! #AvisosDoCruvinel</footer>
+<script>
+(function () {
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("a.baixar"));
+
+  function prepare(button) {
+    if (button._file || button._preparing) return button._preparing;
+    var url = button.getAttribute("href");
+    var name = url.split("/").pop();
+    button._preparing = fetch(url)
+      .then(function (response) {
+        if (!response.ok) throw new Error("download");
+        return response.blob();
+      })
+      .then(function (blob) {
+        button._file = new File([blob], name, { type: "application/pdf" });
+        if (button._waiting) {
+          button._waiting = false;
+          button.textContent = "Toque de novo para salvar";
+        }
+      })
+      .catch(function () {
+        button._preparing = null;
+        if (button._waiting) {
+          button._waiting = false;
+          button.textContent = "Baixar PDF grátis";
+        }
+      });
+    return button._preparing;
+  }
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          prepare(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "300px" });
+    buttons.forEach(function (button) { observer.observe(button); });
+  } else {
+    buttons.forEach(prepare);
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      var file = button._file;
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        event.preventDefault();
+        button.textContent = "Baixar PDF grátis";
+        navigator.share({ files: [file] }).catch(function () {});
+        return;
+      }
+      if (!file) {
+        event.preventDefault();
+        button._waiting = true;
+        button.textContent = "Preparando o PDF…";
+        prepare(button);
+      }
+      // Sem suporte a compartilhar arquivo, o link abre o PDF normalmente.
+    });
+  });
+})();
+</script>
 </body>
 </html>
