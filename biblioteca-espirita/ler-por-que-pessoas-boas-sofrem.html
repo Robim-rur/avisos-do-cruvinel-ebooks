@@ -62,6 +62,31 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   main{padding:24px 18px 38px}
   .barra a,.barra button{font-size:15px;padding:10px 13px}
 }
+
+/* Identificação das páginas do PDF na leitura, para anotação pela página. */
+.barra .pagina-atual{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:15px;line-height:1.2;color:var(--teal);background:#e5c766;border:2px solid #e5c766;border-radius:999px;padding:11px 14px;white-space:nowrap}
+.pagina-marco{display:flex;align-items:center;gap:14px;margin:1.7em 0 1.25em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;font-weight:800;letter-spacing:.4px;color:var(--teal);text-align:center;scroll-margin-top:150px}
+.pagina-marco::before,.pagina-marco::after{content:"";flex:1;border-top:1.5px solid #d9c37a}
+.pagina-marco span{background:#fffdf4;border:1.5px solid var(--dourado);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.capa .pagina-marco{margin:0 auto 24px;max-width:680px;color:#e5c766}
+.capa .pagina-marco span{background:rgba(247,242,223,.12);border-color:rgba(229,199,102,.8);color:#f7f2df}
+main p.continuacao-pagina,main li.continuacao-pagina{margin-top:0}
+@media (max-width:600px){
+  .barra{display:grid;grid-template-columns:1.25fr auto auto 1fr;grid-template-areas:"voltar voltar pagina pagina" "virar menor maior baixar";gap:8px;padding:10px}
+  .barra a,.barra button{font-size:14px;padding:10px 11px;text-align:center}
+  .barra .voltar{grid-area:voltar;justify-self:start}
+  .barra .pagina-atual{grid-area:pagina;justify-self:end;align-self:center;font-size:14px;padding:10px 12px}
+  .barra .virar{grid-area:virar;min-width:0}
+  .barra #menor{grid-area:menor}
+  .barra #maior{grid-area:maior}
+  .barra button{min-width:46px}
+  .barra .baixar{grid-area:baixar;margin-left:0}
+  .barra a,.barra button{display:flex;align-items:center;justify-content:center;line-height:1.25}
+}
+body.virado .barra{display:flex;flex-wrap:wrap}
+@media (orientation:landscape) and (max-height:600px){
+  .barra{display:flex;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -69,19 +94,23 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <div id="leitura">
 <div id="progresso"></div>
 <nav class="barra">
-<a class="voltar" href="index.html?v=6">Voltar à biblioteca.</a>
+<a class="voltar" href="index.html?v=7">Voltar à biblioteca.</a>
+<span class="pagina-atual" id="pagina-atual" title="Página atual do livro.">Página 1 de 22.</span>
 <button type="button" class="virar" id="virar" aria-pressed="false">Virar para ler deitado.</button>
 <button type="button" id="menor" aria-label="Diminuir a letra.">A−</button>
 <button type="button" id="maior" aria-label="Aumentar a letra.">A+</button>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
 </nav>
 <header class="capa">
+<div class="pagina-marco" data-pagina="1" id="pagina-1"><span>Página 1 de 22.</span></div>
 <div class="colecao">Biblioteca Espírita. Temas Espíritas para o Dia a Dia.</div>
 <h1>POR QUE PESSOAS BOAS SOFREM?</h1>
 <p class="subtitulo">Uma reflexão sobre o sofrimento, as provas, a justiça divina e os ensinamentos do Espiritismo.</p>
 <p class="dica">Para ler com a tela deitada, toque em <strong>Virar para ler deitado.</strong> e depois deite o celular. Para voltar, toque em <strong>Voltar para ler em pé.</strong></p>
 </header>
 <main>
+
+<div class="pagina-marco" data-pagina="2" id="pagina-2"><span>Página 2 de 22.</span></div>
 <h2>Apresentação.</h2>
 <p>Talvez você tenha aberto este livro num dia difícil.</p>
 <p>Talvez esteja acompanhando alguém doente, tentando entender uma perda, enfrentando uma conta que não fecha ou simplesmente cansado de ver gente boa passar por tanta coisa, enquanto outras pessoas parecem atravessar a vida sem tropeçar em nada.</p>
@@ -94,6 +123,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Uma última coisa antes de começarmos, e ela é importante.</p>
 <p>Nada aqui substitui tratamento médico, psicológico ou psiquiátrico. A fé pode sustentar por dentro, dar força e consolo, mas não dispensa o médico, o remédio, a terapia, o descanso e a ajuda das pessoas. Uma coisa não precisa brigar com a outra.</p>
 <p>Leia no seu ritmo. Se alguma página mexer com você, pare um pouco. Respire. Volte depois, se quiser. Este livro foi feito para fazer companhia, não para apressar ninguém.</p>
+
+<div class="pagina-marco" data-pagina="3" id="pagina-3"><span>Página 3 de 22.</span></div>
 <h2>A questão central.</h2>
 <p>Imagine uma rua qualquer, dessas que existem em qualquer cidade.</p>
 <p>Numa casa mora uma mulher que todo mundo conhece pela bondade. Ela ajuda os vizinhos, cuida da mãe idosa, trabalha com honestidade e nunca deixa ninguém sair da sua porta sem um café e uma palavra boa. Um dia, ela recebe um diagnóstico difícil. A notícia cai na família como uma pedra.</p>
@@ -108,6 +139,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Em <em>O Livro dos Espíritos</em>, na parte primeira, capítulo I, questão 13, Deus é apresentado como soberanamente justo e bom. Guarde essas duas palavras, justo e bom, porque elas mudam tudo.</p>
 <p>Se Deus é justo, o sofrimento não pode ser um sorteio cego, nem favoritismo, nem capricho. Se Deus é bom, o sofrimento também não pode ser uma vingança.</p>
 <p>É dessa base que Kardec tira a conclusão do mesmo item 3 do capítulo V do <em>Evangelho</em>.</p>
+
+<div class="pagina-marco" data-pagina="4" id="pagina-4"><span>Página 4 de 22.</span></div>
 <blockquote class="citacao"><p>“Logo, as vicissitudes da vida derivam de uma causa e, pois que Deus é justo, justa há de ser essa causa.”</p><footer>Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo V, item 3.</footer></blockquote>
 <p>Vicissitudes é uma palavra antiga para as mudanças e os reveses da vida. Aquilo que vira de repente. A doença que chega, o emprego que acaba, a perda que ninguém esperava.</p>
 <p>Kardec está dizendo que esses reveses têm uma causa, e que essa causa, vindo de um Deus justo, também é justa, ainda que a gente não consiga enxergá-la de imediato.</p>
@@ -120,7 +153,10 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Então, segundo Kardec, parte do que sofremos tem causa nesta vida mesmo. E parte tem causa fora desta vida.</p>
 <p>Há sofrimentos que nascem das nossas próprias escolhas e hábitos. Quem fuma por muitos anos, quem vive sem dormir, quem ignora os sinais do corpo por tempo demais, um dia pode colher as consequências disso. Não é castigo. É causa e efeito funcionando dentro da própria vida.</p>
 <p>Há sofrimentos que nascem das escolhas dos outros. A violência dentro de casa, o abandono, a traição, o patrão que explora, o motorista que bebe e dirige. Nesses casos, quem sofre não fez nada para merecer aquilo. Está sofrendo por causa da decisão de outra pessoa.</p>
-<p>E há os sofrimentos das circunstâncias da vida em comum. Uma epidemia, uma enchente, uma crise que fecha empresas e deixa famílias sem renda. Ninguém escolheu aquilo sozinho, e ninguém está sendo punido individualmente por uma enchente.</p>
+<p>E há os sofrimentos das circunstâncias da vida em comum. Uma epidemia, uma enchente, uma crise que fecha empresas e deixa famílias sem renda. Ninguém escolheu aquilo sozinho, e ninguém está sendo punido individualmente por uma 
+</p>
+<div class="pagina-marco" data-pagina="5" id="pagina-5"><span>Página 5 de 22.</span></div>
+<p class="continuacao-pagina">enchente.</p>
 <p>Nem todo sofrimento precisa ser explicado por vidas passadas. Muita coisa se explica aqui, pelas leis naturais e pelas decisões humanas.</p>
 <h3>E quando esta vida não explica?</h3>
 <p>Pense numa criança que nasce com uma limitação grave. Ou num bebê que adoece muito cedo, antes de ter feito qualquer escolha. Ou numa pessoa boa, cuidadosa com a saúde, atingida por uma desgraça que ela não provocou de jeito nenhum.</p>
@@ -135,6 +171,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <h3>Sofrer não é prova de culpa.</h3>
 <p>Alguém poderia ouvir tudo isso e concluir depressa demais. Se a causa pode estar numa existência anterior, então quem sofre está pagando por um erro determinado. Logo, quem sofre merece sofrer.</p>
 <p>Kardec corrige essa conclusão no item 9 do capítulo V, e corrige com todas as letras.</p>
+
+<div class="pagina-marco" data-pagina="6" id="pagina-6"><span>Página 6 de 22.</span></div>
 <blockquote class="citacao"><p>“Não há crer, no entanto, que todo sofrimento suportado neste mundo denote a existência de uma determinada falta. Muitas vezes são simples provas buscadas pelo Espírito para concluir a sua depuração e ativar o seu progresso. Assim, a expiação serve sempre de prova, mas nem sempre a prova é uma expiação.”</p><footer>Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo V, item 9.</footer></blockquote>
 <p>Vamos traduzir as palavras difíceis, porque elas importam.</p>
 <p>Prova, na linguagem espírita, é uma dificuldade ou uma experiência pela qual o Espírito passa para aprender e progredir.</p>
@@ -149,6 +187,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>A resposta dos Espíritos, registrada na obra, é esta.</p>
 <blockquote class="citacao"><p>“Deve resignar-se e sofrê-los sem murmurar, se quer progredir. Sempre, porém, lhe é dado haurir consolação na própria consciência, que lhe proporciona a esperança de melhor futuro, se fizer o que é preciso para obtê-lo.”</p><footer>Resposta dos Espíritos a Allan Kardec, <em>O Livro dos Espíritos</em>, parte quarta, capítulo I, questão 924.</footer></blockquote>
 <p>Haurir é uma palavra antiga para tirar, recolher, buscar. A ideia é que a pessoa justa pode recolher consolação na própria consciência, com a esperança de um futuro melhor.</p>
+
+<div class="pagina-marco" data-pagina="7" id="pagina-7"><span>Página 7 de 22.</span></div>
 <p>A primeira parte da resposta confirma o que a vida já nos mostra. Sim, há males que atingem mesmo os mais justos.</p>
 <p>A bondade não é um escudo contra toda doença e toda perda. Quem é bom vive no mesmo mundo que todo mundo, com o mesmo corpo frágil, sujeito às mesmas leis naturais, às mesmas epidemias, aos mesmos acidentes de trânsito causados pela imprudência alheia.</p>
 <p>Agora, repare na palavra resignar-se, porque ela costuma ser muito mal entendida.</p>
@@ -164,7 +204,10 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Mas repare na segunda parte da resposta, porque ela recusa o fatalismo, aquela ideia de que tudo já está decidido e nada pode ser mudado.</p>
 <p>Depende de nós suavizar os males. Depende de nós ser tão felizes quanto possível na Terra.</p>
 <p>Suavizar os males é uma coisa muito prática, nada abstrata.</p>
-<p>É tratar a doença em vez de esperar ela passar sozinha. É cuidar dos hábitos e do sono. É pedir ajuda antes de chegar ao fundo do poço. É reconciliar-se quando a reconciliação é possível e saudável. É procurar justiça quando há abuso, em vez de engolir a injustiça em silêncio.</p>
+<p>É tratar a doença em vez de esperar ela passar sozinha. É cuidar dos hábitos e do sono. É pedir ajuda antes de chegar ao fundo do poço. É reconciliar-se quando a reconciliação é possível e saudável. É procurar justiça quando há abuso, em vez de 
+</p>
+<div class="pagina-marco" data-pagina="8" id="pagina-8"><span>Página 8 de 22.</span></div>
+<p class="continuacao-pagina">engolir a injustiça em silêncio.</p>
 <h3>Quem escolheu este caminho?</h3>
 <p>Em <em>O Livro dos Espíritos</em>, parte segunda, capítulo VI, numa seção chamada “Escolha das provas”, Kardec pergunta, na questão 258, se o Espírito, antes de começar uma nova existência, tem consciência e previsão do que lhe acontecerá durante a vida terrena.</p>
 <p>Antes da resposta, uma palavra precisa de explicação. Erraticidade é o período em que o Espírito está fora do corpo, entre uma existência e outra.</p>
@@ -176,6 +219,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Agora vem o cuidado mais importante de todo este capítulo. Preste atenção, porque é aqui que muita gente se machuca com uma leitura errada.</p>
 <p>Escolher o gênero das provas não é escolher, conscientemente, cada doença, cada acidente e cada tragédia da existência.</p>
 <p>Na questão 259, em paráfrase, os Espíritos esclarecem que só o gênero das provações foi escolhido, e não as particularidades. Os detalhes decorrem da posição em que a pessoa se encontra, das circunstâncias da vida e, muitas vezes, das próprias ações ao longo do caminho. O Espírito conhece a natureza das lutas da estrada que escolheu, mas ignora os atos concretos e os desfechos. A própria resposta adverte que não se deve crer que a telha que cai na cabeça de alguém estava escrita.</p>
+
+<div class="pagina-marco" data-pagina="9" id="pagina-9"><span>Página 9 de 22.</span></div>
 <p>Pense numa estrada.</p>
 <p>Uma pessoa pode escolher viajar por uma estrada difícil, sabendo que haverá subidas, trechos ruins e longas distâncias. Mas ela não escolheu cada buraco do caminho. Não escolheu um acidente específico. Não escolheu a chuva que caiu justamente naquela curva.</p>
 <p>Há uma escolha geral de caminho. E há uma vida inteira de acontecimentos, encontros e decisões desenhando os detalhes.</p>
@@ -187,6 +232,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>A lembrança detalhada do passado poderia atrapalhar mais do que ajudar.</p>
 <p>Imagine conviver na mesma família sabendo, com detalhes, quem fez o quê a quem, séculos atrás. Imagine olhar para um irmão, um pai, um filho, carregando uma lista antiga de mágoas de outra existência. A convivência ficaria quase impossível.</p>
 <p>O esquecimento protege a convivência e coloca o foco no presente, que é onde a vida acontece e onde as escolhas são feitas.</p>
+
+<div class="pagina-marco" data-pagina="10" id="pagina-10"><span>Página 10 de 22.</span></div>
 <h3>O peso do fardo.</h3>
 <p>No item 18, “Bem e mal sofrer”, Kardec registra uma instrução do Espírito Lacordaire, de Havre, em 1863. É uma passagem muito citada, e justamente por isso precisa ser lida inteira, com o limite correto.</p>
 <blockquote class="citacao"><p>“Ele já muitas vezes vos disse que não coloca fardos pesados em ombros fracos. O fardo é proporcionado às forças, como a recompensa o será à resignação e à coragem.”</p><footer>Espírito Lacordaire, instrução registrada por Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo V, item 18.</footer></blockquote>
@@ -201,6 +248,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <blockquote class="citacao"><p>“A fé é o remédio seguro do sofrimento; mostra sempre os horizontes do infinito diante dos quais se esvaem os poucos dias brumosos do presente.”</p><footer>Espírito Santo Agostinho, instrução registrada por Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo V, item 19.</footer></blockquote>
 <p>Dias brumosos são dias de neblina. Aqueles dias em que o caminho parece não ter saída, em que a gente olha para frente e só enxerga um palmo adiante.</p>
 <p>A fé é chamada de remédio do sofrimento porque alarga o horizonte. Quem acredita que a vida continua, que a história não termina na dor de hoje, enxerga o presente dentro de uma história maior. Os dias difíceis continuam difíceis. Mas deixam de parecer o fim de tudo.</p>
+
+<div class="pagina-marco" data-pagina="11" id="pagina-11"><span>Página 11 de 22.</span></div>
 <p>Também aqui é preciso o limite correto, e ele é inegociável.</p>
 <p>Fé como remédio do sofrimento não substitui tratamento médico, psicológico ou psiquiátrico.</p>
 <p>Quem tem uma fé profunda pode precisar, ao mesmo tempo, de remédio e de terapia. E não há contradição nenhuma nisso. A fé sustenta por dentro. O tratamento cuida do corpo e da mente.</p>
@@ -213,6 +262,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Mas é só uma comparação ilustrativa, feita para ajudar a imaginar. Ela não explica tudo e não deve ser levada ao pé da letra.</p>
 <p>Nós não temos condições de identificar a situação evolutiva ou a necessidade espiritual de uma pessoa específica. Ninguém conhece a série espiritual de ninguém. E essa comparação não autoriza concluir que a dificuldade de alguém era necessária para ele.</p>
 <p>Parte da dor humana vem das escolhas dos homens, da violência e do descaso, e pode diminuir com o progresso moral da humanidade. Outra parte vem das leis naturais e da fragilidade do corpo. E outra se liga às provas de cada Espírito, que não conhecemos nos detalhes nem devemos adivinhar na vida dos outros.</p>
+
+<div class="pagina-marco" data-pagina="12" id="pagina-12"><span>Página 12 de 22.</span></div>
 <h3>Cada pessoa, uma dificuldade.</h3>
 <p>Emmanuel, pela psicografia de Chico Xavier, apresenta a ideia de que cada existência e cada pessoa enfrentam uma dificuldade particular. A passagem a seguir é uma paráfrase, com as nossas palavras.</p>
 <blockquote class="parafrase"><p>Paráfrase: cada pessoa tem a sua dificuldade particular, e essa dificuldade pode representar uma oportunidade de aprendizado e de crescimento espiritual.</p><footer>Paráfrase de Emmanuel, psicografia de Francisco Cândido Xavier, <em>Caminho, Verdade e Vida</em>, capítulo 150.</footer></blockquote>
@@ -224,6 +275,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <h3>Não é só a dor que ensina.</h3>
 <p>Em outro livro, Emmanuel mostra que não é só o sofrimento que pode ensinar. A passagem a seguir também é uma paráfrase, com as nossas palavras.</p>
 <blockquote class="parafrase"><p>Paráfrase: situações opostas, como fartura e escassez, alegria e sofrimento, liberdade e limitação, podem abrir possibilidades de realização humana e de crescimento espiritual.</p><footer>Paráfrase de Emmanuel, psicografia de Francisco Cândido Xavier, <em>Vinha de Luz</em>, capítulo 29.</footer></blockquote>
+
+<div class="pagina-marco" data-pagina="13" id="pagina-13"><span>Página 13 de 22.</span></div>
 <h3>A lâmpada que se apaga iluminando.</h3>
 <p>Quem faz o bem e é atingido pela ingratidão, pela injustiça ou pela doença costuma se perguntar se valeu a pena ter sido bom.</p>
 <p>Talvez você já tenha passado por algo parecido. Ajudou alguém por anos e recebeu frieza em troca. Trabalhou com honestidade e viu outro, desonesto, ser promovido. Cuidou de todo mundo e, quando adoeceu, percebeu que quase ninguém apareceu.</p>
@@ -237,6 +290,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Esta é uma passagem que costuma ser citada fora de contexto, e por isso pede um cuidado especial.</p>
 <p>No capítulo 11 de <em>Fonte Viva</em>, chamado “Glorifiquemos”, Emmanuel fala de gratidão diante das tempestades, das lutas e do sofrimento que, com o tempo, podem renovar, aperfeiçoar e iluminar a pessoa. A ideia, em paráfrase, com as nossas palavras, é a seguinte.</p>
 <blockquote class="parafrase"><p>Paráfrase: é possível agradecer pela renovação, pelo aperfeiçoamento e pela luz que, às vezes, só aparecem depois de um tempo de tempestade, de luta e de sofrimento.</p><footer>Paráfrase de Emmanuel, psicografia de Francisco Cândido Xavier, <em>Fonte Viva</em>, capítulo 11.</footer></blockquote>
+
+<div class="pagina-marco" data-pagina="14" id="pagina-14"><span>Página 14 de 22.</span></div>
 <p>Lida com calma, essa ideia fala de gratidão pelo aprendizado. Pela renovação que veio depois. Pela luz que apareceu depois. Não pela dor em si.</p>
 <p>Isso não é, de maneira nenhuma, uma obrigação de agradecer por doenças, perdas ou tragédias.</p>
 <p>Ninguém deve ser convidado a agradecer pela própria dor ou pela dor de quem ama. Muito menos no meio do luto ou do tratamento. Há um tempo para chorar, um tempo para cuidar e um tempo, bem depois e somente se a pessoa quiser, para reconhecer o que aprendeu.</p>
@@ -250,6 +305,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <h3>Quem semeia, um dia colhe.</h3>
 <p><em>Nosso Lar</em>, de André Luiz pela psicografia de Chico Xavier, é um relato mediúnico. Ele conta a experiência do autor espiritual depois da morte do corpo, numa cidade espiritual de estudo e trabalho. É um relato que ilustra os ensinamentos, sem ser prova nem doutrina fechada.</p>
 <p>No capítulo 40, chamado “Quem semeia colherá”, André Luiz reencontra Elisa, uma pessoa a quem ele fez mal durante a vida. Tomado pela culpa, ele se confessa. Narcisa, uma amiga espiritual que o acompanha, convida-o a reconfortar Elisa, em vez de apenas lamentar o que fez. A ideia central da fala dela, em paráfrase, com as nossas palavras, é esta.</p>
+
+<div class="pagina-marco" data-pagina="15" id="pagina-15"><span>Página 15 de 22.</span></div>
 <blockquote class="parafrase"><p>Paráfrase: todos nós encontramos pelo caminho os frutos do bem ou do mal que semeamos.</p><footer>Paráfrase da fala de Narcisa a André Luiz, narrada por André Luiz, psicografia de Francisco Cândido Xavier, <em>Nosso Lar</em>, capítulo 40.</footer></blockquote>
 <p>Em vez de ficar preso à culpa, remoendo o passado, André Luiz é chamado a ajudar e a reparar com atitudes. A colheita, ali, não aparece como castigo frio. Aparece como convite à responsabilidade.</p>
 <p>Também aqui vale o limite que atravessa este livro inteiro. Essa cena não deve ser usada para atribuir o sofrimento de ninguém a débitos de vidas passadas. Não conhecemos a semeadura alheia, e não nos cabe julgar a colheita dos outros.</p>
@@ -260,6 +317,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Se a dor não é punição, Deus não está castigando quem sofre.</p>
 <p>Isso desfaz um medo muito comum e muito silencioso. O medo de estar sendo punido sem saber por quê. O medo de ter feito alguma coisa tão errada que Deus resolveu cobrar com uma doença, uma perda, uma dificuldade.</p>
 <p>O sofrimento pode se ligar a causas e a provas, como conversamos. Algumas experiências podem, com apoio e tempo, gerar aprendizado. Mas nada disso é castigo divino, com raiva ou com vingança.</p>
+
+<div class="pagina-marco" data-pagina="16" id="pagina-16"><span>Página 16 de 22.</span></div>
 <h3>Esperança sem justificar a dor.</h3>
 <p>Para fechar esta parte, uma palavra de Léon Denis, autor espírita clássico, cuja obra é interpretação particular e testemunho de uma vida de estudo, sem autoridade de Codificação. A passagem a seguir é uma paráfrase, com as nossas palavras.</p>
 <blockquote class="parafrase"><p>Paráfrase: Léon Denis expressa a esperança de que os nossos males não sejam inúteis e de que a dor e o trabalho encontrem, um dia, compensação e proveito.</p><footer>Paráfrase de Léon Denis, <em>O problema da dor: 3ª parte</em>, capítulo 8, “Revelação pela dor”, página 100, edição Petit, de 2000.</footer></blockquote>
@@ -276,6 +335,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>A primeira é concluir que Deus foi injusto justamente com a nossa família. A segunda é atribuir a dor a débitos de vidas passadas entre os parentes, como se alguém ali estivesse pagando uma conta antiga.</p>
 <p>Nenhuma das duas ajuda. A primeira fecha o coração para o consolo. A segunda machuca e envenena a convivência, porque coloca um culpado dentro da própria casa.</p>
 <p>Também é bom lembrar que problemas familiares não devem ser atribuídos automaticamente a vínculos cármicos, que são as ligações de causa e efeito entre pessoas ao longo das existências.</p>
+
+<div class="pagina-marco" data-pagina="17" id="pagina-17"><span>Página 17 de 22.</span></div>
 <p>Muita dificuldade dentro de casa se explica aqui mesmo. Temperamentos diferentes, cansaço acumulado, falta de diálogo, dificuldades financeiras, um luto que ninguém conseguiu elaborar. Antes de procurar explicação num passado distante, vale cuidar do presente, com conversa honesta, limites saudáveis e ajuda profissional quando necessário.</p>
 <h3>Na sala de espera.</h3>
 <p>Quem recebe um diagnóstico difícil costuma fazer uma pergunta silenciosa. O que eu fiz para merecer isso?</p>
@@ -290,7 +351,10 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Prosperidade não é a medida final de ninguém. E escassez não é prova de inferioridade espiritual.</p>
 <p>Quem prospera desonestamente semeia consequências que não aparecem no extrato do banco. Quem trabalha com honestidade constrói um patrimônio interior que nenhuma crise apaga e nenhum ladrão leva.</p>
 <p>Isso não significa aceitar injustiça de braços cruzados.</p>
-<p>Salário atrasado, exploração e direitos desrespeitados devem ser enfrentados com os meios legítimos, buscando orientação, justiça e proteção. Resignação não é conformismo, como já conversamos. Manter a consciência tranquila e lutar com dignidade pelos próprios direitos podem andar juntos, sem contradição nenhuma.</p>
+<p>Salário atrasado, exploração e direitos desrespeitados devem ser enfrentados com os meios legítimos, buscando orientação, justiça e proteção. Resignação não é conformismo, como já conversamos. Manter a consciência tranquila e lutar com 
+</p>
+<div class="pagina-marco" data-pagina="18" id="pagina-18"><span>Página 18 de 22.</span></div>
+<p class="continuacao-pagina">dignidade pelos próprios direitos podem andar juntos, sem contradição nenhuma.</p>
 <h3>Quando o bem não é reconhecido.</h3>
 <p>Poucas dores são tão amargas quanto fazer o bem e receber ingratidão.</p>
 <p>A pessoa ajuda, acolhe, perdoa, empresta, escuta. E recebe frieza em troca. Às vezes, recebe até agressão.</p>
@@ -302,7 +366,10 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <h3>Para os dias em que a cabeça não para.</h3>
 <p>Se você está atravessando um sofrimento agora, talvez ajude reunir, em poucas linhas, a atitude que este estudo propõe.</p>
 <p>Não é uma receita, porque cada dor tem o seu tamanho e o seu tempo. É apenas um roteiro simples para os dias em que a cabeça está cheia demais para pensar com clareza.</p>
-<ul><li>Cuide do corpo e da mente, com tratamento médico, psicológico ou psiquiátrico quando for o caso, sem abandonar nenhum deles por motivo espiritual.</li><li>Peça ajuda e aceite ajuda, da família, dos amigos, da comunidade e dos serviços públicos, sem vergonha e sem achar que isso é falta de fé.</li><li>Não se culpe pelo sofrimento e não aceite que culpem você por ele, nem em nome de vidas passadas.</li><li>Faça uma prece simples, com as suas palavras, pedindo força, clareza e consolo, sem exigir de Deus um desfecho específico.</li><li>Ajude alguém, dentro das suas possibilidades, porque sair um pouco da própria dor para aliviar a dor do outro costuma consolar os dois lados.</li><li>Busque justiça e proteção quando houver abuso, violência ou direitos desrespeitados, porque resignação não é aceitação de abusos.</li><li>Dê tempo ao tempo, lembrando que a história não termina no capítulo difícil e que nenhum esforço de melhora se perde.</li></ul>
+<ul><li>Cuide do corpo e da mente, com tratamento médico, psicológico ou psiquiátrico quando for o caso, sem abandonar nenhum deles por motivo espiritual.</li><li>Peça ajuda e aceite ajuda, da família, dos amigos, da comunidade e dos serviços públicos, sem vergonha e sem achar que isso é falta de fé.</li><li>Não se culpe pelo sofrimento e não aceite que culpem você por ele, nem em nome de vidas passadas.</li><li>Faça uma prece simples, com as suas palavras, pedindo força, clareza e consolo, sem exigir de Deus um desfecho específico.</li><li>Ajude alguém, dentro das suas possibilidades, porque sair um pouco da própria dor para aliviar a dor do outro costuma consolar os dois lados.</li><li>Busque justiça e proteção quando houver abuso, violência ou direitos desrespeitados, porque resignação não é aceitação de abusos.</li>
+</ul>
+<div class="pagina-marco" data-pagina="19" id="pagina-19"><span>Página 19 de 22.</span></div>
+<ul><li>Dê tempo ao tempo, lembrando que a história não termina no capítulo difícil e que nenhum esforço de melhora se perde.</li></ul>
 <p>E um cuidado que precisa ser dito com todas as letras.</p>
 <p>Se o sofrimento estiver pesado demais, com vontade de desistir da vida, procure ajuda imediatamente. De pessoas de confiança, de profissionais de saúde ou dos serviços de emergência da sua cidade.</p>
 <p>Pedir ajuda nesse momento é um ato de coragem e de cuidado com a vida. Nenhuma leitura substitui esse passo. Nem esta.</p>
@@ -312,6 +379,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <ul><li>Quando vejo uma pessoa boa sofrendo, qual é a primeira explicação que me vem à cabeça, e ela consola ou culpa?</li><li>Eu já atribuí o sofrimento de alguém a erros de vidas passadas, sem ter como saber disso?</li><li>Diante da minha dor, eu me trato com a mesma compaixão com que trataria um amigo querido?</li><li>O que, no meu sofrimento de hoje, pode ser suavizado com tratamento, ajuda, descanso ou mudança de hábito?</li><li>Eu confundo resignação com conformismo, aceitando abusos que eu deveria enfrentar com justiça e proteção?</li><li>Tenho usado a fé como sustento interior, sem abandonar o cuidado com o corpo e com a mente?</li><li>Já cobrei de mim, ou de alguém, gratidão pela dor, em vez de respeitar o tempo de chorar e de cuidar?</li><li>Que aprendizado, se algum, eu reconheço nas lutas que já atravessei, sem pressa e sem obrigação?</li><li>O bem que eu fiz e não foi reconhecido continua valendo para a minha consciência?</li><li>Se a história não termina no capítulo difícil, que próximo passo pequeno e possível eu posso dar hoje?</li></ul>
 <p>Se alguma pergunta doer demais, pule e volte outro dia.</p>
 <p>Reflexão boa esclarece e consola. Nunca fere.</p>
+
+<div class="pagina-marco" data-pagina="20" id="pagina-20"><span>Página 20 de 22.</span></div>
 <h2>Conclusão.</h2>
 <p>Chegamos ao fim da nossa conversa, e vale voltar à rua do começo deste livro.</p>
 <p>A mulher boa, com um diagnóstico difícil nas mãos. O homem desonesto, com a casa em reforma e o carro novo na garagem.</p>
@@ -324,6 +393,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Para fechar, voltamos à Codificação, a <em>O Céu e o Inferno</em>, primeira parte, capítulo VII, chamado “Código penal da vida futura”, ponto 4.º. A passagem, em paráfrase, com as nossas palavras, fala do futuro de toda criatura, sem exceção.</p>
 <blockquote class="parafrase"><p>Paráfrase: pela lei do progresso, toda alma pode adquirir o bem que ainda lhe falta e se desfazer do mal que ainda carrega, conforme os seus esforços e a sua vontade, de modo que o futuro não está fechado para nenhuma criatura, porque Deus não repudia nenhum dos seus filhos e recebe cada um à medida que avança, deixando a cada pessoa o mérito das próprias obras.</p><footer>Paráfrase de Allan Kardec, <em>O Céu e o Inferno ou a justiça divina segundo o Espiritismo</em>, primeira parte, capítulo VII, “Código penal da vida futura”, ponto 4.º.</footer></blockquote>
 <p>O futuro não está fechado para ninguém.</p>
+
+<div class="pagina-marco" data-pagina="21" id="pagina-21"><span>Página 21 de 22.</span></div>
 <p>Deus não repudia nenhum dos seus filhos. Para quem sofre, a dor não é a última palavra. Para quem fez o mal, há reparação e recomeço, porque a justiça divina não é vingança. É educação do Espírito, com tempo, com esforço e com misericórdia.</p>
 <p>Há ainda uma dimensão coletiva dessa esperança em <em>A Gênese</em>, capítulo XVIII, aqui em paráfrase, sem aspas. Quando os homens se convencerem de que Deus, soberanamente justo e bom, nada de injusto pode querer, e de que o mal vem dos homens, passarão a se considerar filhos do mesmo Pai. E somente o progresso moral pode assegurar a felicidade na Terra, com concórdia, paz e fraternidade.</p>
 <p>Isso quer dizer que parte do sofrimento humano diminuirá quando a humanidade melhorar.</p>
@@ -340,6 +411,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Por isso, nosso convite é que você não se limite a estas páginas. Consulte as obras citadas, examine os ensinamentos e procure desenvolver suas próprias reflexões.</p>
 <p>Leia, questione, compare e pense.</p>
 <p>Afinal, mais importante do que simplesmente conhecer uma lição é descobrir como podemos aplicá-la em nossa própria vida.</p>
+
+<div class="pagina-marco" data-pagina="22" id="pagina-22"><span>Página 22 de 22.</span></div>
 <p>Que esta leitura seja um convite ao conhecimento, à reflexão e à transformação interior.</p>
 <h2>Referências bibliográficas.</h2>
 <p>As referências abaixo correspondem às fontes efetivamente utilizadas neste estudo. Editora, edição e página só são indicadas onde foram confirmadas na fonte consultada. As obras complementares protegidas foram utilizadas em paráfrase, sem reprodução literal.</p>
@@ -347,7 +420,7 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 </main>
 <div class="fim">
 <p>Você chegou ao fim deste estudo.</p>
-<a href="index.html?v=6">Voltar à biblioteca.</a>
+<a href="index.html?v=7">Voltar à biblioteca.</a>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
 </div>
 </div>
@@ -358,11 +431,45 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   if(!(escala>=0.85&&escala<=1.45)) escala=1;
   function aplicar(){document.documentElement.style.setProperty("--escala",escala.toFixed(2));try{localStorage.setItem("biblioteca-espirita-escala",escala.toFixed(2));}catch(e){}}
   aplicar();
-  document.getElementById("maior").addEventListener("click",function(){escala=Math.min(1.45,Math.round((escala+0.1)*100)/100);aplicar();});
-  document.getElementById("menor").addEventListener("click",function(){escala=Math.max(0.85,Math.round((escala-0.1)*100)/100);aplicar();});
+  document.getElementById("maior").addEventListener("click",function(){escala=Math.min(1.45,Math.round((escala+0.1)*100)/100);aplicar();agendarPagina();});
+  document.getElementById("menor").addEventListener("click",function(){escala=Math.max(0.85,Math.round((escala-0.1)*100)/100);aplicar();agendarPagina();});
   var barra=document.getElementById("progresso");
   var leitura=document.getElementById("leitura");
   var botaoVirar=document.getElementById("virar");
+  var barraLeitura=document.querySelector(".barra");
+  var paginaAtual=document.getElementById("pagina-atual");
+  var marcosPagina=Array.prototype.slice.call(document.querySelectorAll(".pagina-marco"));
+  var totalPaginas=marcosPagina.length;
+  function topoDoMarco(marco){
+    var topo=0,elemento=marco;
+    while(elemento&&elemento!==leitura){
+      topo+=elemento.offsetTop||0;
+      elemento=elemento.offsetParent;
+    }
+    return topo;
+  }
+  function atualizarPagina(){
+    if(!paginaAtual||!marcosPagina.length) return;
+    var virado=document.body.classList.contains("virado");
+    var rolagem=virado?leitura.scrollTop:(window.scrollY||document.documentElement.scrollTop);
+    var referencia=rolagem+(barraLeitura?barraLeitura.offsetHeight:0)+16;
+    var pagina=1;
+    for(var i=0;i<marcosPagina.length;i++){
+      if(topoDoMarco(marcosPagina[i])<=referencia){
+        pagina=parseInt(marcosPagina[i].getAttribute("data-pagina"),10)||pagina;
+      }else{
+        break;
+      }
+    }
+    var texto="Página "+pagina+" de "+totalPaginas+".";
+    if(paginaAtual.textContent!==texto) paginaAtual.textContent=texto;
+  }
+  var paginaAgendada=false;
+  function agendarPagina(){
+    if(paginaAgendada) return;
+    paginaAgendada=true;
+    requestAnimationFrame(function(){paginaAgendada=false;atualizarPagina();});
+  }
   function metricas(){
     if(document.body.classList.contains("virado")){
       return {topo:leitura.scrollTop,total:leitura.scrollHeight-leitura.clientHeight};
@@ -372,6 +479,7 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   function progresso(){
     var m=metricas();
     barra.style.width=(m.total>0?Math.min(100,Math.max(0,m.topo/m.total*100)):0)+"%";
+    agendarPagina();
   }
   function definirVirado(virado){
     var antes=metricas();

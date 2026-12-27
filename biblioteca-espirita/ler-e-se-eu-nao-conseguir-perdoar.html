@@ -62,6 +62,31 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   main{padding:24px 18px 38px}
   .barra a,.barra button{font-size:15px;padding:10px 13px}
 }
+
+/* Identificação das páginas do PDF na leitura, para anotação pela página. */
+.barra .pagina-atual{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:15px;line-height:1.2;color:var(--teal);background:#e5c766;border:2px solid #e5c766;border-radius:999px;padding:11px 14px;white-space:nowrap}
+.pagina-marco{display:flex;align-items:center;gap:14px;margin:1.7em 0 1.25em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;font-weight:800;letter-spacing:.4px;color:var(--teal);text-align:center;scroll-margin-top:150px}
+.pagina-marco::before,.pagina-marco::after{content:"";flex:1;border-top:1.5px solid #d9c37a}
+.pagina-marco span{background:#fffdf4;border:1.5px solid var(--dourado);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.capa .pagina-marco{margin:0 auto 24px;max-width:680px;color:#e5c766}
+.capa .pagina-marco span{background:rgba(247,242,223,.12);border-color:rgba(229,199,102,.8);color:#f7f2df}
+main p.continuacao-pagina,main li.continuacao-pagina{margin-top:0}
+@media (max-width:600px){
+  .barra{display:grid;grid-template-columns:1.25fr auto auto 1fr;grid-template-areas:"voltar voltar pagina pagina" "virar menor maior baixar";gap:8px;padding:10px}
+  .barra a,.barra button{font-size:14px;padding:10px 11px;text-align:center}
+  .barra .voltar{grid-area:voltar;justify-self:start}
+  .barra .pagina-atual{grid-area:pagina;justify-self:end;align-self:center;font-size:14px;padding:10px 12px}
+  .barra .virar{grid-area:virar;min-width:0}
+  .barra #menor{grid-area:menor}
+  .barra #maior{grid-area:maior}
+  .barra button{min-width:46px}
+  .barra .baixar{grid-area:baixar;margin-left:0}
+  .barra a,.barra button{display:flex;align-items:center;justify-content:center;line-height:1.25}
+}
+body.virado .barra{display:flex;flex-wrap:wrap}
+@media (orientation:landscape) and (max-height:600px){
+  .barra{display:flex;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -69,19 +94,23 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <div id="leitura">
 <div id="progresso"></div>
 <nav class="barra">
-<a class="voltar" href="index.html?v=6">Voltar à biblioteca.</a>
+<a class="voltar" href="index.html?v=7">Voltar à biblioteca.</a>
+<span class="pagina-atual" id="pagina-atual" title="Página atual do livro.">Página 1 de 23.</span>
 <button type="button" class="virar" id="virar" aria-pressed="false">Virar para ler deitado.</button>
 <button type="button" id="menor" aria-label="Diminuir a letra.">A−</button>
 <button type="button" id="maior" aria-label="Aumentar a letra.">A+</button>
 <a class="baixar" href="pdfs/e-se-eu-nao-conseguir-perdoar.pdf" download>Baixar PDF grátis.</a>
 </nav>
 <header class="capa">
+<div class="pagina-marco" data-pagina="1" id="pagina-1"><span>Página 1 de 23.</span></div>
 <div class="colecao">Biblioteca Espírita. Temas Espíritas para o Dia a Dia.</div>
 <h1>E se eu não conseguir perdoar?</h1>
 <p class="subtitulo">Uma conversa sobre mágoa, perdão, reconciliação e liberdade interior à luz do Espiritismo.</p>
 <p class="dica">Para ler com a tela deitada, toque em <strong>Virar para ler deitado.</strong> e depois deite o celular. Para voltar, toque em <strong>Voltar para ler em pé.</strong></p>
 </header>
 <main>
+
+<div class="pagina-marco" data-pagina="2" id="pagina-2"><span>Página 2 de 23.</span></div>
 <h2>Apresentação.</h2>
 <p>Talvez você tenha aberto este livro pensando numa pessoa.</p>
 <p>Não precisa dizer o nome dela. Quase todo mundo carrega um nome assim, guardado num canto da memória, junto com uma cena que volta de vez em quando e ainda aperta o peito.</p>
@@ -95,6 +124,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Ninguém deve ser pressionado a perdoar antes da hora. Sobretudo quem sofreu violência, abuso ou uma perda grave. Há feridas que primeiro precisam de cuidado, de proteção, de justiça e de tempo. O perdão, quando vem, vem depois, por dentro, no ritmo de quem sofreu. Nunca por cobrança de quem está olhando de fora.</p>
 <p>E nada aqui substitui tratamento médico, psicológico ou psiquiátrico. A mágoa guardada por muito tempo pode adoecer o corpo e a mente, e cuidar disso com profissionais de saúde é parte do caminho, não um desvio dele.</p>
 <p>Leia no seu ritmo. Se alguma página mexer com você, pare um pouco. Respire. Volte depois, se quiser. Este livro foi feito para fazer companhia, não para apressar ninguém.</p>
+
+<div class="pagina-marco" data-pagina="3" id="pagina-3"><span>Página 3 de 23.</span></div>
 <h2>A questão central.</h2>
 <p>Imagine uma noite qualquer, dessas em que o sono demora a chegar.</p>
 <p>A casa está em silêncio. A pessoa pega o celular sem pensar muito e, rolando as conversas antigas, encontra uma mensagem de anos atrás. Uma frase curta, seca, de alguém que ela amava. A frase que encerrou uma amizade, ou que disse, com todas as letras, aquilo que ela sempre temeu ouvir.</p>
@@ -107,6 +138,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Ele não vai dizer que a ofensa foi pequena. Não vai dizer que você escolheu passar por aquilo ou que mereceu o que sofreu. Não vai transformar a sua dificuldade de perdoar numa nova culpa para você carregar.</p>
 <p>Ele vai mostrar o que Kardec ensina sobre misericórdia, indulgência, reconciliação e amor aos inimigos, e vai separar coisas que costumam vir misturadas e confundem muita gente boa. Perdão não é esquecimento. Perdão não é confiança. Perdão não é reconciliação obrigatória. E perdão não é abrir mão de justiça.</p>
 <p>Quando essas coisas se separam, o perdão deixa de parecer uma montanha impossível e passa a ser o que ele realmente é. Um caminho interior, feito de passos pequenos, que liberta principalmente quem perdoa.</p>
+
+<div class="pagina-marco" data-pagina="4" id="pagina-4"><span>Página 4 de 23.</span></div>
 <h2>O que o Espiritismo nos ensina.</h2>
 <h3>Perdoai, para que Deus vos perdoe.</h3>
 <p>O capítulo X de <em>O Evangelho Segundo o Espiritismo</em> se chama “Bem-aventurados os que são misericordiosos”. É o capítulo do perdão, e Kardec o abre com duas frases de Jesus, registradas no Evangelho de Mateus.</p>
@@ -120,6 +153,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>O que Jesus está mostrando é uma lei da vida interior. Quem guarda rancor fecha o próprio coração. E um coração fechado tem dificuldade de receber qualquer coisa, inclusive consolo, paz e a sensação de ser perdoado. É como uma mão fechada com força, segurando uma pedra. Ela não consegue segurar mais nada, nem aquilo que lhe faria bem.</p>
 <p>Perdoar, nessa leitura, não é pagar um pedágio para Deus. É soltar a pedra.</p>
 <p>E repare numa coisa que costuma passar despercebida. Todos nós precisamos de misericórdia. Todos nós já falhamos com alguém, já dissemos a palavra errada, já fomos injustos num dia de cansaço. Quando pedimos a Deus que olhe para as nossas faltas com indulgência, estamos pedindo exatamente aquilo que, muitas vezes, negamos aos outros.</p>
+
+<div class="pagina-marco" data-pagina="5" id="pagina-5"><span>Página 5 de 23.</span></div>
 <p>É essa coerência que o capítulo inteiro vai desenvolver, com calma, sem transformar a dificuldade de perdoar em condenação de ninguém.</p>
 <h3>Setenta vezes sete vezes.</h3>
 <p>No item 3 do mesmo capítulo, Pedro faz a pergunta que qualquer um de nós faria. Quantas vezes devo perdoar o meu irmão, quando ele pecar contra mim? Até sete vezes?</p>
@@ -132,6 +167,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Perdoar muitas vezes é uma atitude do coração. Continuar ao alcance de quem machuca é uma decisão prática, e muitas vezes a decisão certa é se afastar.</p>
 <p>Uma pessoa pode perdoar, por dentro, alguém com quem ela nunca mais vai conviver. Pode desejar que essa pessoa se transforme, pode soltar o desejo de vingança, pode parar de remoer a cena toda madrugada. E, ao mesmo tempo, manter a porta fechada, com toda a razão.</p>
 <p>O perdão liberta quem perdoa. A distância protege quem foi ferido. As duas coisas podem andar juntas, sem contradição nenhuma.</p>
+
+<div class="pagina-marco" data-pagina="6" id="pagina-6"><span>Página 6 de 23.</span></div>
 <h3>Duas maneiras de perdoar.</h3>
 <p>Kardec, comentando essas palavras no item 4, começa definindo a misericórdia.</p>
 <blockquote class="citacao"><p>“A misericórdia é o complemento da brandura, porquanto aquele que não for misericordioso não poderá ser brando e pacífico. Ela consiste no esquecimento e no perdão das ofensas.”</p><footer>Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo X, item 4.</footer></blockquote>
@@ -144,6 +181,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Kardec é direto nesse ponto. Perdão com ostentação não é generosidade. É orgulho disfarçado. E, nessas condições, uma reconciliação sincera fica impossível, porque ninguém se reconcilia de verdade sendo humilhado.</p>
 <p>Isso vale também para o perdão que a gente anuncia para si mesmo, em voz alta, só para parecer evoluído diante dos outros ou diante do espelho. Se por dentro a mágoa continua mandando, o anúncio não resolve. E não há vergonha nenhuma em admitir isso. Vergonha seria fingir.</p>
 <p>O perdão verdadeiro costuma ser discreto. Às vezes, ninguém fica sabendo. Só a pessoa percebe, um dia, que o nome do outro já não aperta mais o peito como antes.</p>
+
+<div class="pagina-marco" data-pagina="7" id="pagina-7"><span>Página 7 de 23.</span></div>
 <h3>Reconciliar-se não é a mesma coisa que perdoar.</h3>
 <p>No item 7 do capítulo X, Kardec registra outra palavra de Jesus, sobre a oferenda no altar.</p>
 <blockquote class="citacao"><p>“Se, portanto, quando fordes depor vossa oferenda no altar, vos lembrardes de que o vosso irmão tem qualquer coisa contra vós — deixai a vossa dádiva junto ao altar e ide, antes, reconciliar-vos com o vosso irmão; depois, então, voltai a oferecê-la.”</p><footer>Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo X, item 7.</footer></blockquote>
@@ -156,6 +195,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Há reconciliações lindas, que restauram famílias inteiras. E há situações em que a reconciliação não é possível, porque o outro não reconhece nada, continua agredindo, ou porque a aproximação colocaria você em risco de novo.</p>
 <p>Nesses casos, o perdão continua possível, mesmo sem reconciliação. Você pode soltar o rancor por dentro e, ao mesmo tempo, manter distância, limites e proteção por fora.</p>
 <p>Quem cobra de uma vítima que ela se reconcilie com quem a machucou, em nome do perdão, está misturando duas coisas diferentes e colocando um peso injusto sobre quem já sofreu.</p>
+
+<div class="pagina-marco" data-pagina="8" id="pagina-8"><span>Página 8 de 23.</span></div>
 <h3>Amar os inimigos sem fingir ternura.</h3>
 <p>O capítulo XII do <em>Evangelho</em> se chama “Amai os vossos inimigos”. É talvez o ensinamento mais difícil de todos, e Kardec sabia disso. Por isso, ele o explica com um cuidado que muita gente desconhece.</p>
 <p>Primeiro, ele reconhece a altura do ensinamento.</p>
@@ -169,6 +210,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>E logo adiante, ele define o que amar os inimigos significa na prática.</p>
 <blockquote class="citacao"><p>“amar os inimigos é não lhes guardar ódio, nem rancor, nem desejos de vingança; é perdoar-lhes, sem pensamento oculto e sem condições, o mal que nos causem”.</p><footer>Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo XII, item 3.</footer></blockquote>
 <p>Repare como isso muda tudo.</p>
+
+<div class="pagina-marco" data-pagina="9" id="pagina-9"><span>Página 9 de 23.</span></div>
 <p>Amar o inimigo não é abraçá-lo com o coração apertado, fingindo um sentimento que não existe. Não é confiar de novo em quem traiu a confiança. Não é colocar a pessoa de volta no mesmo lugar de antes.</p>
 <p>É não guardar ódio. É não alimentar rancor. É não desejar vingança. É perdoar sem pensamento oculto, sem aquela reserva escondida de quem diz que perdoou, mas continua esperando a queda do outro para comemorar por dentro.</p>
 <p>Isso é difícil, mas é possível. E é muito diferente da caricatura que às vezes fazem desse ensinamento, como se Jesus estivesse pedindo um sentimento impossível e fingido.</p>
@@ -183,6 +226,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>A diferença importa muito na prática.</p>
 <p>Quem busca justiça quer que o mal pare e que o prejuízo seja reparado. Quem busca vingança quer que o outro sangre, mesmo que isso não repare nada.</p>
 <p>O Espiritismo condena a segunda atitude, não a primeira. E quem sofre violência deve procurar proteção e ajuda, sem achar que isso é falta de perdão ou de fé.</p>
+
+<div class="pagina-marco" data-pagina="10" id="pagina-10"><span>Página 10 de 23.</span></div>
 <h3>Indulgência, a irmã discreta do perdão.</h3>
 <p>Nem toda mágoa nasce de uma grande ofensa. Muitas nascem de coisas pequenas, repetidas, que vão se acumulando como poeira num canto da casa.</p>
 <p>A palavra atravessada do cônjuge cansado. O esquecimento do filho que não ligou. A grosseria do colega num dia ruim. O parente que sempre chega atrasado e nunca pede desculpa.</p>
@@ -194,6 +239,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <blockquote class="citacao"><p>“Certamente que não é essa a conclusão a tirar-se, porquanto cada um de vós deve trabalhar pelo progresso de todos”.</p><footer>Espírito São Luís, instrução registrada por Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo X, item 19.</footer></blockquote>
 <p>Repreender, aqui, é corrigir, chamar a atenção para um erro. A instrução completa explica que isso deve ser feito com moderação, para um fim útil, e não pelo prazer de denegrir. Quem corrige para humilhar está fazendo maldade. Quem corrige para ajudar, com cuidado, está fazendo um dever de caridade.</p>
 <p>Isso vale dentro de casa, no trabalho e na criação dos filhos. Perdoar não é deixar tudo passar. É corrigir sem ódio, colocar limite sem vingança e não guardar, depois da conversa, um rancor escondido para usar mais tarde.</p>
+
+<div class="pagina-marco" data-pagina="11" id="pagina-11"><span>Página 11 de 23.</span></div>
 <h3>O perdão dos lábios e o perdão do coração.</h3>
 <p>No item 15 do capítulo X, Kardec registra uma instrução de Paulo, apóstolo, que começa com uma frase que vale guardar.</p>
 <blockquote class="citacao"><p>“Perdoar aos inimigos é pedir perdão para si próprio; perdoar aos amigos é dar-lhes uma prova de amizade; perdoar as ofensas é mostrar-se melhor do que era.”</p><footer>Espírito Paulo, instrução registrada por Allan Kardec, <em>O Evangelho Segundo o Espiritismo</em>, capítulo X, item 15.</footer></blockquote>
@@ -205,6 +252,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Se hoje o seu perdão ainda é só dos lábios, ou nem isso, não se condene por isso.</p>
 <p>Reconhecer com honestidade onde a gente está já é um passo real. Fingir um perdão que não existe só adia o trabalho interior e ainda acrescenta uma culpa nova, a de não ser a pessoa evoluída que a gente finge ser.</p>
 <p>O coração tem o tempo dele. E Deus, que conhece o fundo de cada coração, não se satisfaz com aparências, mas também não despreza um esforço sincero, mesmo pequeno, mesmo incompleto.</p>
+
+<div class="pagina-marco" data-pagina="12" id="pagina-12"><span>Página 12 de 23.</span></div>
 <h2>Entendendo a lição.</h2>
 <p>Imagine que alguém colocou uma pedra pesada na sua mochila, sem você perceber.</p>
 <p>Você anda com ela por dias, por meses, por anos. As costas doem. O passo fica curto. Você cansa mais rápido do que os outros e não entende por quê. Um dia, alguém que gosta de você pergunta o que você está carregando aí dentro, e você abre a mochila e encontra a pedra.</p>
@@ -222,6 +271,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>É a diferença entre ter uma cicatriz e manter a ferida aberta.</p>
 <p>A cicatriz lembra que houve um corte. Ela faz parte da história da pessoa e, em alguns casos, ensina cuidado para não se cortar de novo do mesmo jeito. A ferida aberta, ao contrário, dói a cada toque, infecciona, impede o movimento.</p>
 <p>Perdoar é deixar a ferida fechar. Não é apagar a cicatriz nem fingir que o corte nunca existiu.</p>
+
+<div class="pagina-marco" data-pagina="13" id="pagina-13"><span>Página 13 de 23.</span></div>
 <p>Por isso, se você ainda lembra, isso não prova que você não perdoou. A pergunta mais honesta é outra. Essa lembrança ainda comanda as suas noites, as suas decisões e o seu humor? Ou ela virou uma página da sua história, triste, mas que já não escreve os capítulos seguintes?</p>
 <h3>Perdão não é confiança.</h3>
 <p>Outra confusão comum é achar que perdoar obriga a confiar de novo.</p>
@@ -236,6 +287,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>O sono fica leve. A pessoa acorda de madrugada pensando na cena. O estômago aperta quando o nome do outro é mencionado. A conversa imaginária se repete no banho, no trânsito, na fila do mercado, sempre com a resposta perfeita que nunca foi dita.</p>
 <p>Isso não é falta de caráter. É o que acontece quando uma ferida emocional não cicatriza.</p>
 <p>Em <em>Plenitude</em>, Joanna de Ângelis, pela psicografia de Divaldo Pereira Franco, trata do sofrimento numa linguagem próxima da psicologia. A obra é complementar, sem a autoridade da Codificação. A ideia que nos interessa aqui, em paráfrase, com as nossas palavras, é a seguinte.</p>
+
+<div class="pagina-marco" data-pagina="14" id="pagina-14"><span>Página 14 de 23.</span></div>
 <blockquote class="parafrase"><p>Paráfrase: sentimentos guardados por muito tempo, como mágoa, ódio, rancor e culpa, pesam sobre o equilíbrio da pessoa e podem adoecer o corpo e a mente, enquanto libertar-se desse peso interior faz parte do caminho de cura.</p><footer>Paráfrase de Joanna de Ângelis, psicografia de Divaldo Pereira Franco, <em>Plenitude</em>, capítulo IV.</footer></blockquote>
 <p>Repare no cuidado que essa ideia exige.</p>
 <p>Ela não deve ser usada para culpar quem está doente, como se toda doença fosse causada por mágoa guardada. Isso seria uma afirmação sem prova e uma crueldade com quem sofre. Doenças têm muitas causas, e tratamento médico nunca deve ser abandonado por motivo espiritual.</p>
@@ -250,6 +303,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Perdoar, aqui, não é declarar o outro inocente. Não é dizer que estava tudo bem. É decidir que aquela pessoa não vai continuar ocupando o centro da nossa vida interior.</p>
 <p>Isso não apaga a responsabilidade de quem ofendeu. Na visão espírita, cada um responde pelos próprios atos, diante da própria consciência e da justiça divina, que não é vingança, mas educação do Espírito ao longo do tempo. Quem fez o mal terá o seu caminho de reparação, queira ou não, nesta existência ou em outras.</p>
 <p>Você não precisa ser o cobrador dessa dívida. Soltar a cobrança não é perdoar a dívida no sentido de dizer que ela não existiu. É deixar a cobrança com quem de direito, a vida, a consciência do outro e Deus, e recuperar a sua própria liberdade.</p>
+
+<div class="pagina-marco" data-pagina="15" id="pagina-15"><span>Página 15 de 23.</span></div>
 <p>Às vezes, esse processo começa com uma decisão pequena e muito concreta. Parar de acompanhar a vida do outro nas redes sociais. Parar de ensaiar a conversa de acerto de contas toda semana. Parar de contar a história para todo mundo, revivendo a cena a cada vez.</p>
 <p>Não é repressão. É cuidado com a própria ferida, enquanto o coração aprende, devagar, a soltar.</p>
 <h3>Perdoar a si mesmo.</h3>
@@ -263,6 +318,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Quem se pune sem parar não repara nada. Só adoece.</p>
 <p>E há erros que não podem mais ser reparados diretamente, porque a pessoa morreu, sumiu ou não quer contato. Nesses casos, a reparação pode tomar outras formas. Ajudar outras pessoas na mesma situação. Mudar de verdade o próprio jeito de agir. Fazer o bem que antes não foi feito, em memória de quem foi prejudicado.</p>
 <p>O arrependimento sincero, acompanhado de mudança, é o começo do autoperdão. A culpa que só gira em círculos, sem virar atitude, é apenas sofrimento repetido.</p>
+
+<div class="pagina-marco" data-pagina="16" id="pagina-16"><span>Página 16 de 23.</span></div>
 <h3>Reparar também é um caminho.</h3>
 <p>Até aqui, falamos muito de quem foi ofendido. Mas quase todo mundo, em algum momento, também foi quem ofendeu.</p>
 <p>Talvez você esteja lendo este livro pensando não em quem te machucou, mas em quem você machucou. Num filho com quem você foi duro demais. Num amigo que você abandonou quando ele mais precisava. Numa palavra que você disse e que não tem mais como desdizer.</p>
@@ -275,6 +332,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Na vida prática, reparar pode ser uma conversa honesta, um pedido de desculpa sem justificativas, a devolução de algo que foi tirado, o pagamento de uma dívida antiga, a presença que antes faltou.</p>
 <p>Nem sempre o outro vai aceitar. Nem sempre a reparação vai restaurar a relação. Mas quem repara de verdade muda por dentro, e essa mudança já é uma forma de liberdade.</p>
 <p>E se você é quem foi ofendido, talvez ajude saber disso também. O caminho do outro, de arrependimento e reparação, é responsabilidade dele. A sua paz não precisa esperar por ele.</p>
+
+<div class="pagina-marco" data-pagina="17" id="pagina-17"><span>Página 17 de 23.</span></div>
 <h2>Reflexões para a vida.</h2>
 <h3>Na mesa da família.</h3>
 <p>É na família que o perdão costuma ser mais difícil, porque é onde as ofensas se repetem e onde a convivência continua, queiramos ou não.</p>
@@ -287,6 +346,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Também é bom lembrar que problemas familiares não devem ser atribuídos automaticamente a vínculos cármicos, que são as ligações de causa e efeito entre pessoas ao longo das existências.</p>
 <p>Muita dificuldade dentro de casa se explica aqui mesmo. Temperamentos diferentes, cansaço acumulado, falta de diálogo, dificuldades financeiras, um luto que ninguém conseguiu elaborar. Antes de procurar explicação num passado distante, vale cuidar do presente, com conversa honesta, limites saudáveis e ajuda profissional quando necessário.</p>
 <p>E há famílias em que a distância é a decisão mais saudável. Perdoar por dentro e conviver pouco, ou não conviver, pode ser o caminho possível por um tempo, ou para sempre. Isso não faz de ninguém uma pessoa pior. Às vezes, é exatamente o que protege a paz que o perdão está construindo.</p>
+
+<div class="pagina-marco" data-pagina="18" id="pagina-18"><span>Página 18 de 23.</span></div>
 <h3>No trabalho.</h3>
 <p>No trabalho, a mágoa costuma vestir roupa de injustiça.</p>
 <p>O colega que levou o crédito pelo seu projeto. O chefe que humilhou você na frente da equipe. A promoção que foi para outra pessoa, sem explicação. O sócio que quebrou a palavra dada.</p>
@@ -301,6 +362,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Diante de uma ofensa assim, qualquer conversa sobre perdão precisa começar com um respeito absoluto pela dor de quem sofreu.</p>
 <p>Ninguém tem o direito de cobrar perdão de uma vítima. Nem a família, nem a comunidade religiosa, nem este livro. Quem sofreu uma violência grave tem direito ao tempo dele, à raiva dele, ao luto dele e à busca por justiça e proteção, sem ser julgado espiritualmente por isso.</p>
 <p>O perdão, nesses casos, se um dia vier, será um processo longo, íntimo e livre. Ele não apaga o crime. Não substitui a Justiça. Não obriga a vítima a conviver com o agressor, a retirar uma denúncia ou a abrir mão de reparação. E ele nunca deve ser usado como condição para a vítima merecer consolo, apoio ou respeito.</p>
+
+<div class="pagina-marco" data-pagina="19" id="pagina-19"><span>Página 19 de 23.</span></div>
 <p>Também é preciso dizer, com todas as letras, que a vítima não escolheu a ofensa e não merece o que passou. Nenhum ensinamento espírita autoriza dizer o contrário. Quem afirma que uma pessoa sofreu violência por causa de débitos de vidas passadas está falando sem prova e machucando quem já foi machucado.</p>
 <p>Se você atravessou uma ofensa grave, o primeiro passo não é perdoar. O primeiro passo é estar seguro, ser acolhido, cuidar do corpo e da mente e buscar justiça e proteção.</p>
 <p>O perdão, se vier, virá depois, como fruto de uma cura, nunca como cobrança.</p>
@@ -310,7 +373,10 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Há dias em que a pessoa está em paz, e a lembrança não aperta mais. E há dias, uma data, um lugar, uma música, uma notícia do outro, em que a mágoa volta com força, como se nada tivesse sido trabalhado.</p>
 <p>Isso não significa que o perdão anterior foi falso. Significa que a ferida tinha camadas, e uma camada mais funda apareceu.</p>
 <p>Nesses dias, talvez ajude reunir, em poucas linhas, uma atitude simples e possível. Não é uma receita, porque cada mágoa tem o seu tamanho e o seu tempo. É apenas um roteiro para os dias em que a cabeça está cheia demais para pensar com clareza.</p>
-<ul><li>Reconheça o que está sentindo, sem se julgar por sentir. Raiva e tristeza, diante de uma ofensa real, são sentimentos humanos.</li><li>Cuide do corpo e da mente, com descanso, tratamento médico, psicológico ou psiquiátrico quando for o caso, sem abandonar nenhum deles por motivo espiritual.</li><li>Não alimente a ruminação por horas. Quando perceber que está ensaiando a mesma conversa pela décima vez, levante, caminhe, tome água, mude de ambiente.</li><li>Faça uma prece simples, com as suas palavras, pedindo força para soltar o desejo de vingança, sem exigir de si um sentimento que ainda não existe.</li><li>Mantenha os limites que protegem você. Perdoar por dentro não obriga a reabrir portas que machucam.</li><li>Busque justiça e reparação pelos meios legítimos, quando ainda houver o que reparar, sem transformar isso em vingança.</li><li>Ajude alguém, dentro das suas possibilidades, porque sair um pouco da própria dor para aliviar a dor do outro costuma consolar os dois lados.</li><li>Dê tempo ao tempo, lembrando que o perdão do coração costuma chegar aos poucos, e que cada passo sincero conta.</li></ul>
+<ul><li>Reconheça o que está sentindo, sem se julgar por sentir. Raiva e tristeza, diante de uma ofensa real, são sentimentos humanos.</li><li>Cuide do corpo e da mente, com descanso, tratamento médico, psicológico ou psiquiátrico quando for o caso, sem abandonar nenhum deles por motivo espiritual.</li><li>Não alimente a ruminação por horas. Quando perceber que está ensaiando a mesma conversa pela décima vez, levante, caminhe, tome água, mude de ambiente.</li><li>Faça uma prece simples, com as suas palavras, pedindo força para soltar o desejo de vingança, sem exigir de si um sentimento que ainda não existe.</li><li>Mantenha os limites que protegem você. Perdoar por dentro não obriga a reabrir portas que machucam.</li><li>Busque justiça e reparação pelos meios legítimos, quando ainda houver o que reparar, sem transformar isso em vingança.</li>
+</ul>
+<div class="pagina-marco" data-pagina="20" id="pagina-20"><span>Página 20 de 23.</span></div>
+<ul><li>Ajude alguém, dentro das suas possibilidades, porque sair um pouco da própria dor para aliviar a dor do outro costuma consolar os dois lados.</li><li>Dê tempo ao tempo, lembrando que o perdão do coração costuma chegar aos poucos, e que cada passo sincero conta.</li></ul>
 <p>E um cuidado que precisa ser dito com todas as letras.</p>
 <p>Se a mágoa estiver pesada demais, com vontade de desistir da vida ou de machucar alguém, procure ajuda imediatamente. De pessoas de confiança, de profissionais de saúde ou dos serviços de emergência da sua cidade.</p>
 <p>Pedir ajuda nesse momento é um ato de coragem e de cuidado com a vida. Nenhuma leitura substitui esse passo. Nem esta.</p>
@@ -320,6 +386,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <ul><li>Qual é a mágoa que eu ainda carrego, e há quanto tempo ela mora comigo?</li><li>O que essa mágoa tem custado ao meu sono, ao meu humor e à minha saúde?</li><li>Eu confundo perdão com esquecimento, achando que só perdoei se não lembrar mais?</li><li>Eu confundo perdão com confiança, achando que perdoar me obriga a entregar de novo o que foi traído?</li><li>Eu confundo perdão com reconciliação, achando que só perdoei se voltar a conviver como antes?</li><li>Há alguma justiça ou reparação legítima que eu ainda preciso buscar, sem transformar isso em vingança?</li><li>Eu já cobrei de alguém, ou de mim mesmo, um perdão antes da hora?</li><li>Diante da minha culpa antiga, o que ainda pode ser reparado com atitude, em vez de só remoído?</li><li>Quem eu machuquei e ainda posso alcançar com um pedido de desculpa sincero?</li><li>Se a pedra saísse da minha mochila, o que eu faria com a leveza que sobrasse?</li></ul>
 <p>Se alguma pergunta doer demais, pule e volte outro dia.</p>
 <p>Reflexão boa esclarece e consola. Nunca fere.</p>
+
+<div class="pagina-marco" data-pagina="21" id="pagina-21"><span>Página 21 de 23.</span></div>
 <h2>Conclusão.</h2>
 <p>Chegamos ao fim da nossa conversa, e vale voltar à madrugada do começo deste livro.</p>
 <p>A mensagem antiga na tela do celular. A frase relida pela décima vez. O coração acelerado como se tudo tivesse acontecido hoje de manhã.</p>
@@ -335,6 +403,8 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Se este livro deixar uma única ideia com você, que seja esta.</p>
 <p>Perdoar é tirar a pedra da própria mochila.</p>
 <p>Não é dizer que a pedra era leve. Não é agradecer a quem a colocou ali. Não é convidar essa pessoa para andar ao seu lado de novo.</p>
+
+<div class="pagina-marco" data-pagina="22" id="pagina-22"><span>Página 22 de 23.</span></div>
 <p>É recuperar as próprias noites, o próprio passo e a própria liberdade interior, um dia de cada vez, no seu tempo.</p>
 <p>Que essa liberdade chegue para você, com calma e sem cobrança.</p>
 <h2>Uma palavra ao leitor.</h2>
@@ -348,11 +418,14 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
 <p>Que esta leitura seja um convite ao conhecimento, à reflexão e à transformação interior.</p>
 <h2>Referências bibliográficas.</h2>
 <p>As referências abaixo correspondem às fontes efetivamente utilizadas neste estudo. Editora, edição e página só são indicadas onde foram confirmadas na fonte consultada. As obras complementares protegidas foram utilizadas em paráfrase, sem reprodução literal.</p>
-<ul class="referencias"><li>KARDEC, Allan. <em>O Evangelho Segundo o Espiritismo</em>. Tradução de Guillon Ribeiro, da 3ª edição francesa, revista, corrigida e modificada pelo autor em 1866. Brasília: Federação Espírita Brasileira. Edição identificada na conferência: 131ª edição, 1ª impressão, Edição Histórica, 2013. Capítulo X, itens 1, 2, 3, 4, 7, 8, 15, 16 e 19. Capítulo XII, itens 3 e 8.</li><li>KARDEC, Allan. <em>O Livro dos Espíritos</em>. Tradução de Guillon Ribeiro. Brasília: Federação Espírita Brasileira. Edição identificada na conferência: 93ª edição, 8ª impressão, Edição Histórica, 2019. Parte terceira, capítulo XI, questão 886.</li><li>XAVIER, Francisco Cândido, pelo Espírito André Luiz. <em>Nosso Lar</em>, capítulo 40, “Quem semeia colherá”, em paráfrase. Primeiro livro da coleção “A Vida no Mundo Espiritual”, Federação Espírita Brasileira. Edição e página não afirmadas.</li><li>FRANCO, Divaldo Pereira, pelo Espírito Joanna de Ângelis. <em>Plenitude</em>. 13ª edição. Salvador: Livraria Espírita Alvorada, 2002. Capítulo IV, “Cessação do Sofrimento”, em paráfrase. Página exata não confirmada e não indicada.</li></ul>
+<ul class="referencias"><li>KARDEC, Allan. <em>O Evangelho Segundo o Espiritismo</em>. Tradução de Guillon Ribeiro, da 3ª edição francesa, revista, corrigida e modificada pelo autor em 1866. Brasília: Federação Espírita Brasileira. Edição identificada na conferência: 131ª edição, 1ª impressão, Edição Histórica, 2013. Capítulo X, itens 1, 2, 3, 4, 7, 8, 15, 16 e 19. Capítulo XII, itens 3 e 8.</li><li>KARDEC, Allan. <em>O Livro dos Espíritos</em>. Tradução de Guillon Ribeiro. Brasília: Federação Espírita Brasileira. Edição identificada na conferência: 93ª edição, 8ª impressão, Edição Histórica, 2019. Parte terceira, capítulo XI, questão 886.</li><li>XAVIER, Francisco Cândido, pelo Espírito André Luiz. <em>Nosso Lar</em>, capítulo 40, “Quem semeia colherá”, em paráfrase. Primeiro livro da coleção “A Vida no Mundo Espiritual”, Federação Espírita Brasileira. Edição e página não afirmadas.</li>
+</ul>
+<div class="pagina-marco" data-pagina="23" id="pagina-23"><span>Página 23 de 23.</span></div>
+<ul class="referencias"><li>FRANCO, Divaldo Pereira, pelo Espírito Joanna de Ângelis. <em>Plenitude</em>. 13ª edição. Salvador: Livraria Espírita Alvorada, 2002. Capítulo IV, “Cessação do Sofrimento”, em paráfrase. Página exata não confirmada e não indicada.</li></ul>
 </main>
 <div class="fim">
 <p>Você chegou ao fim deste estudo.</p>
-<a href="index.html?v=6">Voltar à biblioteca.</a>
+<a href="index.html?v=7">Voltar à biblioteca.</a>
 <a class="baixar" href="pdfs/e-se-eu-nao-conseguir-perdoar.pdf" download>Baixar PDF grátis.</a>
 </div>
 </div>
@@ -364,11 +437,45 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   if(!(escala>=0.85&&escala<=1.45)) escala=1;
   function aplicar(){document.documentElement.style.setProperty("--escala",escala.toFixed(2));try{localStorage.setItem("biblioteca-espirita-escala",escala.toFixed(2));}catch(e){}}
   aplicar();
-  document.getElementById("maior").addEventListener("click",function(){escala=Math.min(1.45,Math.round((escala+0.1)*100)/100);aplicar();});
-  document.getElementById("menor").addEventListener("click",function(){escala=Math.max(0.85,Math.round((escala-0.1)*100)/100);aplicar();});
+  document.getElementById("maior").addEventListener("click",function(){escala=Math.min(1.45,Math.round((escala+0.1)*100)/100);aplicar();agendarPagina();});
+  document.getElementById("menor").addEventListener("click",function(){escala=Math.max(0.85,Math.round((escala-0.1)*100)/100);aplicar();agendarPagina();});
   var barra=document.getElementById("progresso");
   var leitura=document.getElementById("leitura");
   var botaoVirar=document.getElementById("virar");
+  var barraLeitura=document.querySelector(".barra");
+  var paginaAtual=document.getElementById("pagina-atual");
+  var marcosPagina=Array.prototype.slice.call(document.querySelectorAll(".pagina-marco"));
+  var totalPaginas=marcosPagina.length;
+  function topoDoMarco(marco){
+    var topo=0,elemento=marco;
+    while(elemento&&elemento!==leitura){
+      topo+=elemento.offsetTop||0;
+      elemento=elemento.offsetParent;
+    }
+    return topo;
+  }
+  function atualizarPagina(){
+    if(!paginaAtual||!marcosPagina.length) return;
+    var virado=document.body.classList.contains("virado");
+    var rolagem=virado?leitura.scrollTop:(window.scrollY||document.documentElement.scrollTop);
+    var referencia=rolagem+(barraLeitura?barraLeitura.offsetHeight:0)+16;
+    var pagina=1;
+    for(var i=0;i<marcosPagina.length;i++){
+      if(topoDoMarco(marcosPagina[i])<=referencia){
+        pagina=parseInt(marcosPagina[i].getAttribute("data-pagina"),10)||pagina;
+      }else{
+        break;
+      }
+    }
+    var texto="Página "+pagina+" de "+totalPaginas+".";
+    if(paginaAtual.textContent!==texto) paginaAtual.textContent=texto;
+  }
+  var paginaAgendada=false;
+  function agendarPagina(){
+    if(paginaAgendada) return;
+    paginaAgendada=true;
+    requestAnimationFrame(function(){paginaAgendada=false;atualizarPagina();});
+  }
   function metricas(){
     if(document.body.classList.contains("virado")){
       return {topo:leitura.scrollTop,total:leitura.scrollHeight-leitura.clientHeight};
@@ -378,6 +485,7 @@ body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.
   function progresso(){
     var m=metricas();
     barra.style.width=(m.total>0?Math.min(100,Math.max(0,m.topo/m.total*100)):0)+"%";
+    agendarPagina();
   }
   function definirVirado(virado){
     var antes=metricas();
