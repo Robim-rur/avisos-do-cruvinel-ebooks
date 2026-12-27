@@ -38,6 +38,17 @@ ul.referencias li{margin-bottom:.8em}
 .fim{text-align:center;padding:26px 20px 40px;font-size:16px;color:#5c6a6e}
 .fim a{display:inline-block;margin:8px 4px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:17px;text-decoration:none;border-radius:999px;padding:14px 20px;background:var(--teal2);color:#fff}
 .fim a.baixar{background:#fffdf4;color:var(--teal2);border:2px solid var(--teal2)}
+#palco{min-height:100vh;min-height:100dvh}
+#leitura{min-height:100vh;min-height:100dvh;background:#f4f1e6}
+.barra .virar{background:#e5c766;color:var(--teal);border-color:#e5c766;flex:1 1 190px}
+body.virado{--base:21px;overflow:hidden;height:100vh;height:100dvh;background:#123c42}
+body.virado #palco{position:fixed;inset:0;overflow:hidden;background:#123c42;z-index:10}
+body.virado #leitura{position:absolute;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;height:100dvw;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;scrollbar-width:thin}
+body.virado #progresso{display:none}
+body.virado .barra{padding:8px 14px}
+body.virado .capa{padding:30px 28px 28px}
+body.virado .capa h1{font-size:38px}
+body.virado main{max-width:56rem;width:96%;padding:26px 34px 40px;line-height:1.6}
 @media (orientation:landscape) and (max-height:600px){
   :root{--base:21px}
   .barra{padding:8px 14px}
@@ -54,9 +65,12 @@ ul.referencias li{margin-bottom:.8em}
 </style>
 </head>
 <body>
+<div id="palco">
+<div id="leitura">
 <div id="progresso"></div>
 <nav class="barra">
 <a class="voltar" href="index.html">Voltar à biblioteca.</a>
+<button type="button" class="virar" id="virar" aria-pressed="false">Virar para ler deitado.</button>
 <button type="button" id="menor" aria-label="Diminuir a letra.">A−</button>
 <button type="button" id="maior" aria-label="Aumentar a letra.">A+</button>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
@@ -65,7 +79,7 @@ ul.referencias li{margin-bottom:.8em}
 <div class="colecao">Biblioteca Espírita. Temas Espíritas para o Dia a Dia.</div>
 <h1>POR QUE PESSOAS BOAS SOFREM?</h1>
 <p class="subtitulo">Uma reflexão sobre o sofrimento, as provas, a justiça divina e os ensinamentos do Espiritismo.</p>
-<p class="dica">Você pode ler com o celular em pé ou deitado. Ao virar o celular na horizontal, o texto acompanha a tela e a letra fica maior.</p>
+<p class="dica">Para ler com a tela deitada, toque em <strong>Virar para ler deitado.</strong> e depois deite o celular. Para voltar, toque em <strong>Voltar para ler em pé.</strong></p>
 </header>
 <main>
 <h2>Apresentação.</h2>
@@ -261,21 +275,63 @@ ul.referencias li{margin-bottom:.8em}
 <a href="index.html">Voltar à biblioteca.</a>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
 </div>
+</div>
+</div>
 <script>
 (function(){
-  var escala=parseFloat(localStorage.getItem("biblioteca-espirita-escala")||"1");
+  var escala=1;try{escala=parseFloat(localStorage.getItem("biblioteca-espirita-escala")||"1");}catch(e){}
   if(!(escala>=0.85&&escala<=1.45)) escala=1;
-  function aplicar(){document.documentElement.style.setProperty("--escala",escala.toFixed(2));localStorage.setItem("biblioteca-espirita-escala",escala.toFixed(2));}
+  function aplicar(){document.documentElement.style.setProperty("--escala",escala.toFixed(2));try{localStorage.setItem("biblioteca-espirita-escala",escala.toFixed(2));}catch(e){}}
   aplicar();
   document.getElementById("maior").addEventListener("click",function(){escala=Math.min(1.45,Math.round((escala+0.1)*100)/100);aplicar();});
   document.getElementById("menor").addEventListener("click",function(){escala=Math.max(0.85,Math.round((escala-0.1)*100)/100);aplicar();});
   var barra=document.getElementById("progresso");
-  function progresso(){
-    var total=document.documentElement.scrollHeight-window.innerHeight;
-    barra.style.width=(total>0?(window.scrollY/total*100):0)+"%";
+  var leitura=document.getElementById("leitura");
+  var botaoVirar=document.getElementById("virar");
+  function metricas(){
+    if(document.body.classList.contains("virado")){
+      return {topo:leitura.scrollTop,total:leitura.scrollHeight-leitura.clientHeight};
+    }
+    return {topo:window.scrollY||document.documentElement.scrollTop,total:document.documentElement.scrollHeight-window.innerHeight};
   }
+  function progresso(){
+    var m=metricas();
+    barra.style.width=(m.total>0?Math.min(100,Math.max(0,m.topo/m.total*100)):0)+"%";
+  }
+  function definirVirado(virado){
+    var antes=metricas();
+    var proporcao=antes.total>0?antes.topo/antes.total:0;
+    document.body.classList.toggle("virado",virado);
+    botaoVirar.textContent=virado?"Voltar para ler em pé.":"Virar para ler deitado.";
+    botaoVirar.setAttribute("aria-pressed",virado?"true":"false");
+    requestAnimationFrame(function(){
+      var depois=metricas();
+      var destino=proporcao*Math.max(0,depois.total);
+      if(virado){
+        leitura.scrollTop=destino;
+      }else{
+        var comportamento=document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior="auto";
+        window.scrollTo(0,destino);
+        document.documentElement.style.scrollBehavior=comportamento;
+      }
+      progresso();
+    });
+  }
+  botaoVirar.addEventListener("click",function(){
+    definirVirado(!document.body.classList.contains("virado"));
+  });
   window.addEventListener("scroll",progresso,{passive:true});
-  window.addEventListener("resize",progresso);
+  leitura.addEventListener("scroll",progresso,{passive:true});
+  window.addEventListener("resize",function(){
+    // Se o navegador já girou a tela sozinho, desfaz a rotação manual
+    // para o texto não ficar virado duas vezes.
+    if(document.body.classList.contains("virado")&&window.innerWidth>window.innerHeight){
+      definirVirado(false);
+    }else{
+      progresso();
+    }
+  });
   window.addEventListener("orientationchange",function(){setTimeout(progresso,60);});
   progresso();
   var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
