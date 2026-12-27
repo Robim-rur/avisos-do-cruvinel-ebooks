@@ -25,6 +25,25 @@ main{max-width:760px;margin:0 auto;padding:22px 16px 34px}
 .ler{background:#17565c;color:#fff}
 .baixar{background:#fffdf4;color:#17565c;border:2px solid #17565c}
 .nota-leitura{font-size:15px;text-align:center;color:#4c5b60;margin-top:2px}
+
+.indice{background:#fffdf8;border:1.5px solid #ddd2ae;border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 3px 14px rgba(18,60,66,.08)}
+.indice h2{font-size:26px;line-height:1.2;color:#123c42;margin-bottom:6px;font-weight:600}
+.indice .ajuda{font-size:16px;text-align:justify;margin-bottom:14px}
+.indice label{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:15px;color:#123c42;margin-bottom:7px}
+.indice input{width:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.3;color:#22343a;background:#fffdf4;border:2px solid #17565c;border-radius:14px;padding:15px 16px;outline:none}
+.indice input:focus{border-color:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.25)}
+.assuntos{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px}
+.assuntos button,.assuntos .em-breve{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:15px;line-height:1.25;border-radius:999px;padding:11px 15px}
+.assuntos button{background:#fffdf4;color:#17565c;border:2px solid #17565c;cursor:pointer}
+.assuntos button.ativo{background:#17565c;color:#fff}
+.assuntos .em-breve{background:#f4f1e6;color:#7a6a35;border:1.5px dashed #c9b978}
+.indice h3{font-size:19px;color:#123c42;margin:18px 0 7px;font-weight:600}
+.lista-assuntos{list-style:none}
+.lista-assuntos li{border-top:1px solid #e7ddba;padding:9px 2px;font-size:17px}
+.lista-assuntos a{color:#17565c;font-weight:700;text-decoration:none}
+.lista-assuntos a:hover,.lista-assuntos a:focus{text-decoration:underline}
+.sem-resultado{background:#fffdf4;border:1.5px solid #d9c37a;border-radius:14px;padding:14px 16px;text-align:center;font-size:16px;margin-bottom:22px}
+.cartao.oculto{display:none}
 footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
 @media(orientation:landscape) and (max-height:600px){
   header{padding:24px 20px 20px}
@@ -51,8 +70,38 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
 <main>
 <p class="instrucao">Toque em <strong>Ler agora.</strong> para ler aqui mesmo, sem baixar nada.<br>Depois, toque em <strong>Virar para ler deitado.</strong> e deite o celular.<br>Para guardar o livro no celular, toque em <strong>Baixar PDF grátis.</strong></p>
 
+
+<!-- Índice de assuntos.
+     Como acrescentar o próximo livro aprovado:
+     1. Copie um cartão de livro e troque capa, título, descrição, páginas e links.
+     2. No cartão novo, preencha data-assuntos com o assunto principal, sem acento e em minúsculas, por exemplo data-assuntos="perdao".
+     3. Preencha data-busca com palavras simples e sinônimos que a pessoa comum procuraria, também sem acento.
+     4. Troque o selo "em breve" do assunto por um botão igual aos outros, com data-assunto igual ao data-assuntos do cartão.
+     5. Acrescente o assunto na lista em ordem alfabética, ligando para o id do cartão novo.
+     6. Atualize a versão dos links internos, por exemplo de ?v=4 para ?v=5, para o celular buscar a página nova. -->
+<section class="indice" aria-labelledby="titulo-indice">
+<h2 id="titulo-indice">Índice de assuntos.</h2>
+<p class="ajuda">Escreva uma palavra ou toque em um assunto para ver somente os livros daquele tema.</p>
+<label for="busca-assunto">Procurar assunto.</label>
+<input id="busca-assunto" type="search" placeholder="Ex.: sofrimento, dor, perdão." autocomplete="off">
+<div class="assuntos" aria-label="Assuntos da biblioteca.">
+<button type="button" class="ativo" data-assunto="todos" aria-pressed="true">Todos os assuntos.</button>
+<button type="button" data-assunto="sofrimento" aria-pressed="false">Sofrimento.</button>
+<span class="em-breve">Perdão, em breve.</span>
+<span class="em-breve">Doença, em breve.</span>
+<span class="em-breve">Luto e saudade, em breve.</span>
+<span class="em-breve">Prece e Evangelho no Lar, em breve.</span>
+<span class="em-breve">Mediunidade, em breve.</span>
+</div>
+<h3>Assuntos em ordem alfabética.</h3>
+<ul class="lista-assuntos">
+<li><a href="#livro-por-que-pessoas-boas-sofrem" data-indice="sofrimento">Sofrimento.</a> Por que pessoas boas sofrem?</li>
+</ul>
+</section>
+<p class="sem-resultado" id="sem-resultado" hidden>Não encontrei livro com essa palavra ainda. Tente outra palavra ou toque em <strong>Todos os assuntos.</strong> para ver os livros disponíveis.</p>
+
 <!-- Novos e-books da coleção entram aqui, um cartão para cada livro, seguindo este mesmo modelo. -->
-<section class="cartao">
+<section class="cartao" id="livro-por-que-pessoas-boas-sofrem" data-assuntos="sofrimento" data-busca="sofrimento dor prova provas justica divina consolo esperanca pessoa boa pessoas boas sofrem doenca perda dificuldade fe deus">
 <img src="capas/capa-por-que-pessoas-boas-sofrem.jpg" alt="Capa do e-book Por que pessoas boas sofrem?">
 <div>
 <div class="vol">Temas Espíritas para o Dia a Dia.</div>
@@ -60,7 +109,7 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
 <p class="desc">Uma conversa acolhedora sobre o sofrimento, as provas e a justiça divina à luz do Espiritismo, para quem já se perguntou por que uma pessoa boa também sofre. Sem culpar quem sofre, sem prometer resposta pronta para o caso de ninguém e sem substituir tratamento ou ajuda.</p>
 <p class="paginas">22 páginas · PDF gratuito.</p>
 <div class="botoes">
-<a class="ler" href="ler-por-que-pessoas-boas-sofrem.html?v=3">Ler agora.</a>
+<a class="ler" href="ler-por-que-pessoas-boas-sofrem.html?v=4">Ler agora.</a>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
 </div>
 <p class="nota-leitura">Na leitura, toque em <strong>Virar para ler deitado.</strong> e deite o celular.</p>
@@ -136,6 +185,61 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
       // Sem suporte a compartilhar arquivo, o link abre o PDF normalmente.
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  var campo = document.getElementById("busca-assunto");
+  var cartoes = Array.prototype.slice.call(document.querySelectorAll(".cartao[data-assuntos]"));
+  var botoes = Array.prototype.slice.call(document.querySelectorAll(".assuntos button[data-assunto]"));
+  var semResultado = document.getElementById("sem-resultado");
+  var assuntoAtual = "todos";
+
+  function normalizar(texto) {
+    return (texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+
+  function aplicarFiltro() {
+    var termo = normalizar(campo.value);
+    var visiveis = 0;
+    cartoes.forEach(function (cartao) {
+      var assuntos = normalizar(cartao.getAttribute("data-assuntos")).split(/\s+/);
+      var textoBusca = normalizar(
+        cartao.getAttribute("data-busca") + " " + cartao.textContent
+      );
+      var combinaAssunto = assuntoAtual === "todos" || assuntos.indexOf(assuntoAtual) !== -1;
+      var combinaTermo = !termo || textoBusca.indexOf(termo) !== -1;
+      var mostrar = combinaAssunto && combinaTermo;
+      cartao.classList.toggle("oculto", !mostrar);
+      if (mostrar) visiveis += 1;
+    });
+    semResultado.hidden = visiveis !== 0;
+  }
+
+  function escolherAssunto(assunto) {
+    assuntoAtual = assunto;
+    botoes.forEach(function (botao) {
+      var ativo = botao.getAttribute("data-assunto") === assunto;
+      botao.classList.toggle("ativo", ativo);
+      botao.setAttribute("aria-pressed", ativo ? "true" : "false");
+    });
+    aplicarFiltro();
+  }
+
+  campo.addEventListener("input", aplicarFiltro);
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      escolherAssunto(botao.getAttribute("data-assunto"));
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-indice]")).forEach(function (link) {
+    link.addEventListener("click", function () {
+      campo.value = "";
+      escolherAssunto(link.getAttribute("data-indice"));
+    });
+  });
+  aplicarFiltro();
 })();
 </script>
 </body>
