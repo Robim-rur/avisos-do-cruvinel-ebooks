@@ -78,7 +78,7 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
      3. Preencha data-busca com palavras simples e sinônimos que a pessoa comum procuraria, também sem acento.
      4. Troque o selo "em breve" do assunto por um botão igual aos outros, com data-assunto igual ao data-assuntos do cartão.
      5. Acrescente o assunto na lista em ordem alfabética, ligando para o id do cartão novo.
-     6. Atualize a versão dos links internos, por exemplo de ?v=4 para ?v=5, para o celular buscar a página nova. -->
+     6. Atualize a versão dos links internos, por exemplo de ?v=5 para ?v=6, para o celular buscar a página nova. -->
 <section class="indice" aria-labelledby="titulo-indice">
 <h2 id="titulo-indice">Índice de assuntos.</h2>
 <p class="ajuda">Escreva uma palavra ou toque em um assunto para ver somente os livros daquele tema.</p>
@@ -109,7 +109,7 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
 <p class="desc">Uma conversa acolhedora sobre o sofrimento, as provas e a justiça divina à luz do Espiritismo, para quem já se perguntou por que uma pessoa boa também sofre. Sem culpar quem sofre, sem prometer resposta pronta para o caso de ninguém e sem substituir tratamento ou ajuda.</p>
 <p class="paginas">22 páginas · PDF gratuito.</p>
 <div class="botoes">
-<a class="ler" href="ler-por-que-pessoas-boas-sofrem.html?v=4">Ler agora.</a>
+<a class="ler" href="ler-por-que-pessoas-boas-sofrem.html?v=5">Ler agora.</a>
 <a class="baixar" href="pdfs/por-que-pessoas-boas-sofrem.pdf" download>Baixar PDF grátis.</a>
 </div>
 <p class="nota-leitura">Na leitura, toque em <strong>Virar para ler deitado.</strong> e deite o celular.</p>
@@ -218,6 +218,7 @@ footer{text-align:center;font-size:15px;color:#5c6a6e;padding:0 18px 32px}
   }
 
   function escolherAssunto(assunto) {
+    campo.value = "";
     assuntoAtual = assunto;
     botoes.forEach(function (botao) {
       var ativo = botao.getAttribute("data-assunto") === assunto;
